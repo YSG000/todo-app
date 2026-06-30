@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할 일 관리 · 대시보드</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- ===== 사이드바 ===== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <span class="brand-name">TaskBoard</span>
+      </div>
+
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-category="all">
+          <span class="nav-icon">▦</span> 전체
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-category="업무">
+          <span class="nav-icon nav-dot 업무"></span> 업무
+          <span class="nav-count" data-count="업무">0</span>
+        </button>
+        <button class="nav-item" data-category="개인">
+          <span class="nav-icon nav-dot 개인"></span> 개인
+          <span class="nav-count" data-count="개인">0</span>
+        </button>
+        <button class="nav-item" data-category="공부">
+          <span class="nav-icon nav-dot 공부"></span> 공부
+          <span class="nav-count" data-count="공부">0</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="mini-progress">
+          <span id="side-progress-text">0%</span>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="side-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== 메인 ===== -->
+    <main class="main">
+      <!-- 상단 헤더 -->
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">전체 할 일</h1>
+          <p class="subtitle">오늘도 차근차근 정리해 보세요.</p>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" placeholder="할 일 검색…" autocomplete="off" />
+        </div>
+      </header>
+
+      <!-- 요약 카드 -->
+      <section class="summary">
+        <div class="card">
+          <span class="card-label">전체</span>
+          <span class="card-value" id="stat-total">0</span>
+        </div>
+        <div class="card">
+          <span class="card-label">진행 중</span>
+          <span class="card-value" id="stat-active">0</span>
+        </div>
+        <div class="card">
+          <span class="card-label">완료</span>
+          <span class="card-value" id="stat-completed">0</span>
+        </div>
+        <div class="card card-accent">
+          <span class="card-label">완료율</span>
+          <span class="card-value" id="stat-rate">0%</span>
+          <div class="progress-bar card-progress">
+            <div class="progress-bar-fill" id="card-progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 입력 영역 -->
+      <form class="input-area" id="todo-form">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="할 일을 입력하세요"
+          autocomplete="off"
+          maxlength="100"
+        />
+        <select id="category-select" title="카테고리">
+          <option value="업무">업무</option>
+          <option value="개인">개인</option>
+          <option value="공부">공부</option>
+        </select>
+        <input type="date" id="due-input" title="마감일" />
+        <button type="submit" class="btn-add">추가</button>
+      </form>
+
+      <!-- 툴바: 상태 필터 + 정렬 -->
+      <div class="toolbar">
+        <div class="filter-area" id="filter-area">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="active">진행 중</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+        <div class="sort-area">
+          <label for="sort-select">정렬</label>
+          <select id="sort-select">
+            <option value="created">등록순</option>
+            <option value="due">마감일순</option>
+            <option value="active">미완료 우선</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 목록 (표 형태) -->
+      <div class="table-wrap">
+        <div class="table-head">
+          <span class="col-check"></span>
+          <span class="col-title">제목</span>
+          <span class="col-cat">카테고리</span>
+          <span class="col-due">마감일</span>
+          <span class="col-actions">관리</span>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="empty-message" id="empty-message">표시할 할 일이 없습니다.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
